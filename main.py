@@ -3,11 +3,16 @@ from getpass import getpass
 
 def registrar_user():
     name= input("nombre: ")
-    curp= input("CURP: ")
     account= input("Cuenta: ")
-    password= getpass("Contraseña: ")
+    if User.check_account_exists(account):
+        print("Esa cuenta ya está en uso por otro usuario")
+    else:
+        curp= input("CURP: ")
+        password= getpass("Contraseña: ")
+        User.insert(name, account, curp, password)
+        print("Se agrego correctamente ls cuenta")
+
     
-    User.insert(name, account, curp, password)
     
 def view_users():
     users=User.get_users()

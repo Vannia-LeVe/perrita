@@ -28,16 +28,18 @@ class User:
     def check_account_exists(account):
         connection = get_connection()
         cursor = connection.cursor()
-        sql= "SELECT account FROM user WHERE account= %s"
-        cursor.execute(sql)
-        row= cursor.fetchone()
+        sql = "SELECT account FROM user WHERE account = %s"
+        cursor.execute(sql, (account,))
+        row = cursor.fetchone()
+        #cursor.close()
+        #connection.close()
         
-        # CONSULTA DE SQL 
-        if row is None: 
-            return None
-        else: 
-            return 
-    
+        if row is not None:
+            return True  
+        else:
+            return False  
+        #return row is None
+        #return cursor.fetchone() is None
     
     def get_users():
         connection = get_connection()
