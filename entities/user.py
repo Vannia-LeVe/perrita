@@ -57,6 +57,7 @@ class User:
                     )
                 for row in rows
             ]
+        
     def get_user_by_account(account):
         connection = get_connection()
         cursor = connection.cursor(dictionary=True)
@@ -74,3 +75,21 @@ class User:
                     curp= decrypt(row["curp"]),
                     password= decrypt(row["password"])
             )
+            
+    
+
+    
+    def insert_card(user_id, tarjeta, banco, tipo):
+        connection = get_connection()
+        cursor = connection.cursor()
+
+        tarjeta_encrypt = encrypt(tarjeta)
+
+
+        sql = "INSERT INTO card (numero_tarjeta, banco, tipo) VALUES (%s, %s, %s)"
+        cursor.execute(sql, (tarjeta_encrypt, banco, tipo ))
+        connection.commit()
+
+        cursor.close()
+        connection.close()
+        
